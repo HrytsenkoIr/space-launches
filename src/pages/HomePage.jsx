@@ -1,5 +1,6 @@
 import { useMemo } from "react";
 import { useFormContext, useWatch } from "react-hook-form";
+import { useNavigate } from "react-router";
 import DataState from "../components/DataState";
 import FilteredList from "../components/FilteredList";
 import FiltersForm from "../components/FiltersForm";
@@ -14,6 +15,7 @@ import { formatNumber } from "../utils/format";
 import { buildLaunchKpis, getAgencies } from "../utils/launchStats";
 
 function HomePage() {
+    const navigate = useNavigate();
     const { control } = useFormContext();
     const { search, period, limit } = useWatch({ control });
     const debouncedSearch = useDebounce(search.trim(), SEARCH_DEBOUNCE_MS);
@@ -23,6 +25,8 @@ function HomePage() {
 
     const agencies = useMemo(() => getAgencies(launches), [launches]);
     const kpis = buildLaunchKpis({ launches, total, period, agencies });
+
+    const openLaunch = (launch) => navigate(`/launch/${launch.id}`);
 
     return (
         <>
@@ -58,6 +62,7 @@ function HomePage() {
                         items={sortedItems}
                         sort={sort}
                         onSort={toggleSort}
+                        onRowClick={openLaunch}
                     />
                 </section>
 
