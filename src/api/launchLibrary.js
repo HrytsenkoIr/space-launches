@@ -15,6 +15,16 @@ export function buildLaunchUrl(id) {
     return `${API_URL}/launch/${id}/`;
 }
 
+export function buildLaunchCountUrl({ from, to }) {
+    const params = new URLSearchParams({
+        limit: "1",
+        mode: "list",
+        net__gte: from.toISOString(),
+        net__lt: to.toISOString(),
+    });
+    return `${API_URL}/launch/?${params}`;
+}
+
 function toAgency(provider) {
     return provider ? { id: provider.id, name: provider.name } : null;
 }
