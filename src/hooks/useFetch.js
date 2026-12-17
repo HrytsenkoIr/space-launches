@@ -1,13 +1,15 @@
 import { useEffect, useState } from "react";
 import { HttpError } from "../api/errors";
 
+const responseCache = new Map();
 const initialResult = { url: null, data: null, error: null };
 
 export function useFetch(url) {
     const [result, setResult] = useState(initialResult);
+    const cachedData = url ? responseCache.get(url) : undefined;
 
     useEffect(() => {
-        if (!url) {
+        if (!url || responseCache.has(url)) {
             return;
         }
 
@@ -20,7 +22,10 @@ export function useFetch(url) {
                 }
                 return response.json();
             })
-            .then((data) => setResult({ url, data, error: null }))
+            .then((data) => {
+                responseCache.set(url, data);
+                setResult({ url, data, error: null });
+            })
             .catch((error) => {
                 if (!controller.signal.aborted) {
                     setResult({ url, data: null, error });
@@ -29,6 +34,10 @@ export function useFetch(url) {
 
         return () => controller.abort();
     }, [url]);
+
+    if (cachedData !== undefined) {
+        return { data: cachedData, loading: false, error: null };
+    }
 
     const isCurrent = result.url === url;
 
