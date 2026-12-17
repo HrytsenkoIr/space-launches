@@ -157,6 +157,16 @@ select {
     margin-left: auto;
 }
 
+.state {
+    padding: 24px;
+    text-align: center;
+    color: var(--muted);
+}
+
+.state--error {
+    color: var(--negative);
+}
+
 .kpi-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
