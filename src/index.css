@@ -313,3 +313,44 @@ select {
 .toggle--on .toggle__thumb {
     transform: translateX(16px);
 }
+
+.back-button {
+    margin-bottom: 16px;
+}
+
+.message-page {
+    text-align: center;
+}
+
+.launch-details {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 24px;
+}
+
+.launch-details__info {
+    flex: 1 1 480px;
+}
+
+.launch-details__image {
+    flex: 0 1 320px;
+    max-width: 100%;
+    align-self: flex-start;
+    border-radius: 10px;
+}
+
+.details-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 12px;
+    margin: 16px 0 0;
+}
+
+.details-grid__item dt {
+    font-size: 13px;
+    color: var(--muted);
+}
+
+.details-grid__item dd {
+    margin: 0;
+}
