@@ -151,3 +151,20 @@ select {
 .kpi-card__change.negative {
     color: var(--negative);
 }
+
+.counter {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.counter__label {
+    font-size: 13px;
+    color: var(--muted);
+}
+
+.counter__value {
+    min-width: 2ch;
+    text-align: center;
+    font-weight: 600;
+}
