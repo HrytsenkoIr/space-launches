@@ -168,3 +168,37 @@ select {
     text-align: center;
     font-weight: 600;
 }
+
+.toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.toggle__track {
+    position: relative;
+    width: 36px;
+    height: 20px;
+    border-radius: 10px;
+    background: var(--border);
+    transition: background 0.2s;
+}
+
+.toggle__thumb {
+    position: absolute;
+    top: 2px;
+    left: 2px;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: #ffffff;
+    transition: transform 0.2s;
+}
+
+.toggle--on .toggle__track {
+    background: var(--accent);
+}
+
+.toggle--on .toggle__thumb {
+    transform: translateX(16px);
+}
