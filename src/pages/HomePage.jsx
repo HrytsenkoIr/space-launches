@@ -11,6 +11,7 @@ import { DEFAULT_SORT, LAUNCH_COLUMNS } from "../config/launchColumns";
 import { useDebounce } from "../hooks/useDebounce";
 import { useLaunches } from "../hooks/useLaunches";
 import { useSort } from "../hooks/useSort";
+import { useYearToDateLaunches } from "../hooks/useYearToDateLaunches";
 import { formatNumber } from "../utils/format";
 import { buildLaunchKpis, getAgencies } from "../utils/launchStats";
 
@@ -21,10 +22,11 @@ function HomePage() {
     const debouncedSearch = useDebounce(search.trim(), SEARCH_DEBOUNCE_MS);
 
     const { launches, total, loading, error } = useLaunches({ period, limit, search: debouncedSearch });
+    const yearToDate = useYearToDateLaunches();
     const { sortedItems, sort, toggleSort } = useSort(launches, LAUNCH_COLUMNS, DEFAULT_SORT);
 
     const agencies = useMemo(() => getAgencies(launches), [launches]);
-    const kpis = buildLaunchKpis({ launches, total, period, agencies });
+    const kpis = buildLaunchKpis({ launches, total, period, agencies, yearToDate });
 
     const openLaunch = (launch) => navigate(`/launch/${launch.id}`);
 

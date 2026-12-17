@@ -1,10 +1,10 @@
-import { useContext } from "react";
+import { use } from "react";
 import { Link, Outlet } from "react-router";
 import { ThemeContext } from "../context/ThemeContext";
 import Toggle from "./Toggle";
 
 function Layout() {
-    const { isDark, setDark } = useContext(ThemeContext);
+    const { isDark, setDark } = use(ThemeContext);
 
     return (
         <div className={isDark ? "app app--dark" : "app"}>

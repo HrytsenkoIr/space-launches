@@ -24,7 +24,24 @@ function findLatestLaunch(launches) {
         .reduce((latest, launch) => (!latest || launch.net.getTime() > latest.net.getTime() ? launch : latest), null);
 }
 
-export function buildLaunchKpis({ launches, total, period, agencies }) {
+function getRelativeChange(current, previous) {
+    if (current === null || previous === null || previous === 0) {
+        return null;
+    }
+    return (current - previous) / previous;
+}
+
+function formatYearToDateValue({ count, loading, error }) {
+    if (loading) {
+        return "…";
+    }
+    if (error || count === null) {
+        return EMPTY_VALUE;
+    }
+    return formatNumber(count);
+}
+
+export function buildLaunchKpis({ launches, total, period, agencies, yearToDate }) {
     const isUpcoming = period === "upcoming";
     const keyLaunch = isUpcoming ? findNextLaunch(launches) : findLatestLaunch(launches);
 
@@ -43,6 +60,13 @@ export function buildLaunchKpis({ launches, total, period, agencies }) {
             id: "agencies",
             title: "Провайдерів у вибірці",
             value: formatNumber(agencies.length),
-        }
+        },
+        {
+            id: "year-to-date",
+            title: `Запусків у ${yearToDate.year} (з 1 січня)`,
+            value: formatYearToDateValue(yearToDate),
+            change: getRelativeChange(yearToDate.count, yearToDate.previousCount),
+            changeLabel: `до ${yearToDate.year - 1} за той самий період`,
+        },
     ];
 }
