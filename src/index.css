@@ -122,3 +122,131 @@ select {
 .muted {
     color: var(--muted);
 }
+
+.filters,
+.toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: 12px;
+}
+
+.toolbar {
+    margin-bottom: 12px;
+}
+
+.field {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    font-size: 13px;
+    color: var(--muted);
+}
+
+.field input,
+.field select {
+    font-size: 15px;
+    color: var(--text);
+}
+
+.field--wide {
+    flex: 1 1 260px;
+}
+
+.filters__reset {
+    margin-left: auto;
+}
+
+.kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 16px;
+}
+
+.kpi-card__title {
+    font-size: 13px;
+    color: var(--muted);
+}
+
+.kpi-card__value {
+    margin: 4px 0;
+    font-size: 24px;
+    font-weight: 600;
+}
+
+.kpi-card__change {
+    font-size: 13px;
+}
+
+.kpi-card__change.positive {
+    color: var(--positive);
+}
+
+.kpi-card__change.negative {
+    color: var(--negative);
+}
+
+.counter {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.counter__label {
+    font-size: 13px;
+    color: var(--muted);
+}
+
+.counter__value {
+    min-width: 2ch;
+    text-align: center;
+    font-weight: 600;
+}
+
+.launch-list {
+    margin: 0 0 12px;
+    padding: 0;
+    list-style: none;
+}
+
+.launch-list li {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 6px 0;
+    border-bottom: 1px solid var(--border);
+}
+
+.toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.toggle__track {
+    position: relative;
+    width: 36px;
+    height: 20px;
+    border-radius: 10px;
+    background: var(--border);
+    transition: background 0.2s;
+}
+
+.toggle__thumb {
+    position: absolute;
+    top: 2px;
+    left: 2px;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: #ffffff;
+    transition: transform 0.2s;
+}
+
+.toggle--on .toggle__track {
+    background: var(--accent);
+}
+
+.toggle--on .toggle__thumb {
+    transform: translateX(16px);
+}
