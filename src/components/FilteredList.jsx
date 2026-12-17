@@ -3,7 +3,6 @@ import { formatLaunchDate, formatValue } from "../utils/format";
 import Counter from "./Counter";
 
 const DEFAULT_VISIBLE_COUNT = 5;
-const MAX_VISIBLE_COUNT = 20;
 
 function FilteredList({ items, agencies }) {
     const [agencyId, setAgencyId] = useState(null);
@@ -12,7 +11,8 @@ function FilteredList({ items, agencies }) {
     const selectedAgencyId = agencies.some(({ id }) => id === agencyId) ? agencyId : null;
     const filteredItems =
         selectedAgencyId === null ? items : items.filter((item) => item.agency?.id === selectedAgencyId);
-    const visibleItems = filteredItems.slice(0, visibleCount);
+    const shownCount = Math.min(visibleCount, filteredItems.length);
+    const visibleItems = filteredItems.slice(0, shownCount);
 
     const handleAgencyChange = (event) => {
         const { value } = event.target;
@@ -38,10 +38,10 @@ function FilteredList({ items, agencies }) {
 
                 <Counter
                     label="Показати"
-                    value={visibleCount}
+                    value={shownCount}
                     min={1}
-                    max={MAX_VISIBLE_COUNT}
-                    defaultValue={DEFAULT_VISIBLE_COUNT}
+                    max={filteredItems.length}
+                    defaultValue={Math.min(DEFAULT_VISIBLE_COUNT, filteredItems.length)}
                     onChange={setVisibleCount}
                 />
             </div>
